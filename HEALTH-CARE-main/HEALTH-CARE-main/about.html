@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us | Health Care</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    .about-page { max-width:1200px; margin:3rem auto; padding:1rem; }
+    .about-section {
+      background:#fff;
+      padding:2rem;
+      border-radius:12px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom:2rem;
+    }
+    .about-flex {
+      display:flex;
+      align-items:center;   
+      gap:2rem;
+      flex-wrap:wrap;
+    }
+    .about-flex img { max-width:250px; border-radius:10px; }
+    .mv-box { margin-top:1rem; padding:1rem; border-left:4px solid #12ac8e; background:#f0faf9; border-radius:6px; }
+    .why-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:1.5rem; margin-top:1.5rem;
+    }
+    .why-card {
+      background:white;
+      padding:1.5rem;
+      border-radius:10px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      text-align:center;
+    }
+    .why-card span {
+      font-size:2.5rem; color:#12ac8e; display:inline-block; margin-bottom:.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="section__container nav__container">
+      <div class="nav__logo">Health<span>Care</span></div>
+
+      <ul class="nav__links">
+        <li class="link"><a href="index.html">Home</a></li>
+        <li class="link"><a href="about.html">About Us</a></li>
+        <li class="link"><a href="services.html">Services</a></li>
+        <li class="link"><a href="pages.html">Pages</a></li>
+        <li class="link"><a href="blog.html">Blog</a></li>
+      </ul>
+
+      <button class="btn">
+        <a href="contact.html" style="color:white;text-decoration:none;">Contact Us</a>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ABOUT PAGE BODY -->
+  <section class="about-page">
+
+    <!-- WHO WE ARE -->
+    <div class="about-section">
+      <h1 class="section__header">About Our Health Care Center</h1>
+
+      <div class="about-flex">
+        <img src="assets/about.jpg" alt="About hospital">
+
+        <div>
+          <p>
+            We are committed to delivering world-class medical care with compassion,
+            advanced technology, and highly experienced doctors.  
+            Our mission is to make quality healthcare accessible and affordable for everyone.
+          </p>
+          <p>
+            With years of trust and patient satisfaction, we continue to expand our facilities,
+            upgrade technology, and enhance the patient experience.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MISSION, VISION, VALUES -->
+    <div class="about-section">
+      <h2 class="section__header">Our Mission, Vision & Values</h2>
+
+      <div class="mv-box">
+        <h3>Our Mission</h3>
+        <p>
+          To provide high-quality healthcare services that improve the lives of patients
+          with compassion, integrity, and excellence.
+        </p>
+      </div>
+
+      <div class="mv-box">
+        <h3>Our Vision</h3>
+        <p>
+          To become one of the most trusted healthcare providers in the country,
+          empowering healthy communities through innovation and care.
+        </p>
+      </div>
+
+      <div class="mv-box">
+        <h3>Our Core Values</h3>
+        <p>Compassion • Trust • Excellence • Innovation • Patient-First Care</p>
+      </div>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="about-section">
+      <h2 class="section__header">Why Choose Us</h2>
+
+      <p>
+        We deliver the highest standard of medical care supported by modern equipment
+        and expert healthcare professionals.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <span><i class="ri-heart-pulse-line"></i></span>
+          <h3>Advanced Technology</h3>
+          <p>Our hospital uses the latest medical machines for accurate diagnosis.</p>
+        </div>
+
+        <div class="why-card">
+          <span><i class="ri-user-heart-line"></i></span>
+          <h3>Expert Doctors</h3>
+          <p>Experienced specialists with years of trusted patient care.</p>
+        </div>
+
+        <div class="why-card">
+          <span><i class="ri-time-line"></i></span>
+          <h3>24×7 Emergency</h3>
+          <p>Round-the-clock ambulance and urgent medical assistance.</p>
+        </div>
+
+        <div class="why-card">
+          <span><i class="ri-shield-check-line"></i></span>
+          <h3>Safe & Clean Environment</h3>
+          <p>We follow strict hygiene standards for patient safety.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUR TEAM -->
+    <div class="about-section">
+      <h2 class="section__header">Our Medical Team</h2>
+
+      <p>
+        Our doctors are experts in their fields and committed to saving lives and improving health.
+      </p>
+
+      <ul style="margin-top:1rem; line-height:1.8;">
+        <li><strong>Dr. Ankit Singh</strong> — Cardiologist</li>
+        <li><strong>Dr. Amit Singh</strong> — Neurosurgeon</li>
+        <li><strong>Dr. Aman  Patel</strong> — Dermatologist</li>
+      </ul>
+    </div>
+
+  </section>
+
+</body>
+</html>

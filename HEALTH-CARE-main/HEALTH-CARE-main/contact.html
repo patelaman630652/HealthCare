@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us | Health Care</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    .contact-container {
+         max-width:1100px; 
+        margin:3rem auto; 
+        padding:1rem; 
+    }
+    .contact-grid { 
+        display:grid; 
+        grid-template-columns: 1fr 380px;
+         gap:2rem; align-items:start; 
+        }
+    @media (max-width:900px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card { 
+        background:#fff;
+         padding:1.6rem;
+          border-radius:10px;
+           box-shadow:0 8px 24px rgba(0,0,0,0.06); }
+    .contact-card h2 { margin-bottom:1rem; }
+    .contact-form { display:grid; gap:0.8rem; }
+    .contact-form input, .contact-form textarea {
+      padding:0.85rem; border-radius:8px; border:1px solid #e6e6e6; font-size:1rem;
+    }
+    .contact-info { display:flex; flex-direction:column; gap:1rem; }
+    .info-item { background:#f7fdfc; padding:1rem; border-radius:8px; border-left:4px solid var(--primary-color); }
+    .map { width:100%; height:260px; border-radius:8px; overflow:hidden; margin-top:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.06); }
+    .btn-send { width:100px; }
+    .small-muted { color:#666; font-size:.95rem; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="section__container nav__container">
+      <div class="nav__logo">Health<span>Care</span></div>
+
+      <ul class="nav__links">
+        <li class="link"><a href="index.html">Home</a></li>
+        <li class="link"><a href="about.html">About Us</a></li>
+        <li class="link"><a href="services.html">Services</a></li>
+        <li class="link"><a href="pages.html">Pages</a></li>
+        <li class="link"><a href="blog.html">Blog</a></li>
+      </ul>
+
+      <button class="btn"><a href="contact.html" style="color:white;text-decoration:none;">Contact Us</a></button>
+    </nav>
+  </header>
+
+  <!-- CONTACT CONTENT -->
+  <section class="contact-container section__container">
+    <h1 class="section__header" style="text-align:center;">Contact Us</h1>
+    <p style="text-align:center; color:#666; max-width:800px; margin:8px auto 2rem;">
+      Have questions or need to book an appointment? Send us a message or use the details on the right to reach us directly.
+    </p>
+
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="contact-card">
+        <h2>Send a Message</h2>
+        <form id="contactForm" class="contact-form" onsubmit="return handleContactSubmit(event)">
+          <input type="text" id="cname" name="name" placeholder="Your Name" required />
+          <input type="email" id="cemail" name="email" placeholder="Your Email" required />
+          <input type="text" id="csubject" name="subject" placeholder="Subject" />
+          <textarea id="cmessage" name="message" placeholder="Your message" rows="6" required></textarea>
+
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn btn-send" type="submit">Send</button>
+            <div id="contactToast" style="display:none; padding:.5rem .8rem; background:var(--primary-color); color:#fff; border-radius:6px;">Opening email client…</div>
+          </div>
+
+          <p class="small-muted" style="margin-top:.8rem;">
+            Note: This form uses your email client to send messages (mailto). If you want in-site sending or admin storage, I can add a backend.
+          </p>
+        </form>
+      </div>
+
+      <!-- CONTACT DETAILS + MAP -->
+      <aside>
+        <div class="contact-card contact-info">
+          <div>
+            <h3>Contact Details</h3>
+            <div class="info-item">
+              <strong>Address</strong><br />
+              Redfort Bridge Street, Delhi
+            </div>
+            <div class="info-item">
+              <strong>Email</strong><br />
+              <a href="mailto:support@care.com">patelaman630652@gmail.com</a>
+            </div>
+            <div class="info-item">
+              <strong>Phone</strong><br />
+              <a href="tel:+919129062003">(+91) 91290 62003</a>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem;">
+            <h3>Open Hours</h3>
+            <div class="info-item">
+              Mon – Fri: 9:00 AM – 7:00 PM<br />
+              Sat: 9:00 AM – 2:00 PM<br />
+              Sun: Emergency only
+            </div>
+          </div>
+
+          <div class="map">
+            <!-- Replace src with your Google Maps embed URL if you have one -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83952327184!2d77.06889676614256!3d28.52728063118388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2bf5e5f3b7b%3A0x1b3b8f1b6e7e5e44!2sRed%20Fort%2C%20Delhi%2C%20India!5e0!3m2!1sen!2sin!4v1610000000000!5m2!1sen!2sin"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="section__container footer__container">
+      <div class="footer__col">
+        <h3>Health<span>Care</span></h3>
+        <p>We are honored to be a part of your healthcare journey and committed to delivering compassionate, personalized care.</p>
+      </div>
+      <div class="footer__col">
+        <h4>About Us</h4>
+        <p>Home</p>
+        <p>About Us</p>
+        <p>Work With Us</p>
+        <p>Our Blog</p>
+        <p>Terms & Conditions</p>
+      </div>
+      <div class="footer__col">
+        <h4>Services</h4>
+        <p>Search Terms</p>
+        <p>Advance Search</p>
+        <p>Privacy Policy</p>
+        <p>Suppliers</p>
+        <p>Our Stores</p>
+      </div>
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <p><i class="ri-map-pin-2-fill"></i> Redfort Bridge Street, Delhi</p>
+        <p><i class="ri-mail-fill"></i> patelaman630652@gmail.com</p>
+        <p><i class="ri-phone-fill"></i> (+91) 91290 62003</p>
+      </div>
+    </div>
+    <div class="footer__bar">
+      <div class="footer__bar__content">
+        <p>Copyright © 2025 Aman Patel. All rights reserved.</p>
+        <div class="footer__socials">
+          <span><i class="ri-instagram-line"></i></span>
+          <span><i class="ri-facebook-fill"></i></span>
+          <span><i class="ri-heart-fill"></i></span>
+          <span><i class="ri-twitter-fill"></i></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inline JS to handle mailto flow (no backend) -->
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const subject = document.getElementById('csubject').value.trim() || 'Contact from website';
+      const message = document.getElementById('cmessage').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill Name, Email and Message.');
+        return false;
+      }
+
+      // Build mailto body
+      const to = 'support@care.com';
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      );
+
+      // Show small toast
+      const toast = document.getElementById('contactToast');
+      if (toast) { toast.style.display = 'inline-block'; setTimeout(()=>toast.style.display='none',2500); }
+
+      // Open user's email client with pre-filled data
+      setTimeout(() => {
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${body}`;
+      }, 600);
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>

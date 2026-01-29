@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Appointments | Health Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .appointments { max-width:1100px; margin:2.5rem auto; padding:1rem; }
+    .controls { display:flex; gap:10px; align-items:center; margin-bottom:1rem; flex-wrap:wrap; }
+    .search { padding:.6rem .75rem; border-radius:6px; border:1px solid #ddd; }
+    .apt { background:white; padding:1rem; border-radius:8px; margin-bottom:1rem; box-shadow:0 6px 18px rgba(0,0,0,0.06); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+    .apt-info { max-width:75%; }
+    .apt-actions button { margin-left:8px; }
+    .muted { color:#666; font-size:.9rem; }
+    .no-data { color:#666; padding:1rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="section__container nav__container">
+      <div class="nav__logo">Health<span>Care</span></div>
+      <ul class="nav__links">
+        <li class="link"><a href="index.html">Home</a></li>
+        <li class="link"><a href="about.html">About Us</a></li>
+        <li class="link"><a href="services.html">Services</a></li>
+        <li class="link"><a href="pages.html">Pages</a></li>
+        <li class="link"><a href="blog.html">Blog</a></li>
+      </ul>
+      <button class="btn"><a href="contact.html" style="color:inherit;text-decoration:none;">Contact Us</a></button>
+    </nav>
+  </header>
+
+  <main class="appointments section__container">
+    <h2 class="section__header">All Appointments</h2>
+
+    <div class="controls">
+      <input id="searchInput" class="search" placeholder="Search by name (first or last)..." />
+      <button id="clearSearch" class="btn" style="background:#777">Clear</button>
+      <div style="margin-left:auto; display:flex; gap:8px;">
+        <button id="exportBtn" class="btn">Export CSV</button>
+        <button id="clearAll" class="btn" style="background:#e74c3c">Clear All</button>
+      </div>
+    </div>
+
+    <div id="list"></div>
+    <p id="noData" class="no-data" style="display:none;">No appointments yet.</p>
+
+  </main>
+
+  <script>
+  (function(){
+    const key = 'appointments';
+    const listEl = document.getElementById('list');
+    const noData = document.getElementById('noData');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const clearAll = document.getElementById('clearAll');
+    const exportBtn = document.getElementById('exportBtn');
+
+    function getAll() {
+      const raw = localStorage.getItem(key);
+      try {
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.error(e);
+        return [];
+      }
+    }
+
+    function render(filterText = '') {
+      const arr = getAll().slice().reverse();
+      const filtered = filterText ? arr.filter(a => {
+        const full = ((a.firstName||'') + ' ' + (a.lastName||'')).toLowerCase();
+        return full.includes(filterText.toLowerCase()) || (a.phone||'').includes(filterText);
+      }) : arr;
+
+      listEl.innerHTML = '';
+      if (!filtered.length) {
+        noData.style.display = 'block';
+        return;
+      }
+      noData.style.display = 'none';
+
+      filtered.forEach(a => {
+        const div = document.createElement('div');
+        div.className = 'apt';
+        div.innerHTML = `
+          <div class="apt-info">
+            <strong>${escapeHtml(a.firstName)} ${escapeHtml(a.lastName)}</strong><br>
+            <span class="muted">${escapeHtml(a.phone)} • ${escapeHtml(a.address)}</span><br>
+            <span>${escapeHtml(a.date)} at ${escapeHtml(a.time)}</span><br>
+            <small class="muted">Booked: ${new Date(a.createdAt).toLocaleString()}</small>
+          </div>
+          <div class="apt-actions">
+            <button class="btn" data-id="${a.id}" data-action="delete">Delete</button>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      // attach delete handlers
+      listEl.querySelectorAll('button[data-action="delete"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const all = getAll();
+          const filtered = all.filter(x => x.id !== id);
+          localStorage.setItem(key, JSON.stringify(filtered));
+          render(searchInput.value.trim());
+        });
+      });
+    }
+
+    function escapeHtml(s){ if(!s) return ''; return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+
+    searchInput.addEventListener('input', () => {
+      render(searchInput.value.trim());
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      render();
+    });
+
+    clearAll.addEventListener('click', () => {
+      if (confirm('Are you sure you want to delete ALL appointments?')) {
+        localStorage.removeItem(key);
+        render();
+      }
+    });
+
+    exportBtn.addEventListener('click', () => {
+      const arr = getAll();
+      if (!arr.length) { alert('No appointments to export'); return; }
+      const rows = [
+        ['id','firstName','lastName','phone','address','date','time','createdAt'],
+        ...arr.map(a=>[a.id,a.firstName,a.lastName,a.phone,a.address,a.date,a.time,a.createdAt])
+      ];
+      const csv = rows.map(r => r.map(cell => `"${(cell||'').toString().replace(/"/g,'""')}"`).join(',')).join('\\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'appointments.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // initial render
+    render();
+  })();
+  </script>
+</body>
+</html>

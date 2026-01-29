@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blog | Health Care</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    .blog-container { max-width:1200px; margin:3rem auto; padding:1rem; }
+    .blog-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+    }
+    .blog-card {
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+    .blog-card img { width:100%; }
+    .blog-card:hover { transform:translateY(-5px); }
+    .blog-content { padding:1.4rem; }
+    .blog-content h3 { margin-bottom:.5rem; }
+    .blog-content p { color:#666; margin-bottom:1rem; }
+    .blog-content a {
+      color:#12ac8e;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="section__container nav__container">
+      <div class="nav__logo">Health<span>Care</span></div>
+      <ul class="nav__links">
+        <li class="link"><a href="index.html">Home</a></li>
+        <li class="link"><a href="about.html">About Us</a></li>
+        <li class="link"><a href="services.html">Services</a></li>
+        <li class="link"><a href="pages.html">Pages</a></li>
+        <li class="link"><a href="blog.html">Blog</a></li>
+      </ul>
+      <button class="btn"><a href="contact.html" style="color:white;text-decoration:none;">Contact Us</a></button>
+    </nav>
+  </header>
+
+  <!-- BLOG CONTENT -->
+  <section class="blog-container">
+    <h2 class="section__header" style="text-align:center;">Health Care Blog</h2>
+
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <img src="assets/blog1.jpg" alt="">
+        <div class="blog-content">
+          <h3>5 Tips to Keep Your Heart Healthy</h3>
+          <p>Your heart needs proper care. Follow these simple daily habits to protect your heart.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="assets/blog2.jpg" alt="">
+        <div class="blog-content">
+          <h3>Boost Your Immunity Naturally</h3>
+          <p>Learn how to improve your immune system with natural foods and simple lifestyle changes.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="assets/blog3.jpg" alt="">
+        <div class="blog-content">
+          <h3>How to Manage Stress Easily</h3>
+          <p>Stress affects your health badly. These tips will help you stay mentally strong.</p>
+          <a href="#">Read More →</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+</body>
+</html>

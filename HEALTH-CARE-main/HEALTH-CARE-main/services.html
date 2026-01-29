@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Services | Health Care</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    .services-page { max-width:1200px; margin:3rem auto; padding:1rem; }
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+      margin-top:2rem;
+    }
+    .service-card {
+      background:#fff;
+      padding:2rem;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+      transition:.3s;
+    }
+    .service-card:hover { transform:translateY(-5px); }
+    .service-card span {
+      font-size:3rem;
+      display:inline-flex;
+      margin-bottom:1rem;
+      padding:20px;
+      background:#e9f7f7;
+      color:#12ac8e;
+      border-radius:50%;
+    }
+    .service-card h3 { margin-bottom:0.7rem; }
+    .service-card p { color:#666; margin-bottom:1rem; }
+    .service-card a {
+      color:#12ac8e;
+      font-weight:600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="section__container nav__container">
+      <div class="nav__logo">Health<span>Care</span></div>
+
+      <ul class="nav__links">
+        <li class="link"><a href="index.html">Home</a></li>
+        <li class="link"><a href="about.html">About Us</a></li>
+        <li class="link"><a href="services.html">Services</a></li>
+        <li class="link"><a href="pages.html">Pages</a></li>
+        <li class="link"><a href="blog.html">Blog</a></li>
+      </ul>
+
+      <button class="btn">
+        <a href="contact.html" style="color:white;text-decoration:none;">Contact Us</a>
+      </button>
+    </nav>
+  </header>
+
+  <!-- SERVICES PAGE -->
+  <section class="services-page">
+    <h1 class="section__header" style="text-align:center;">Our Medical Services</h1>
+    <p style="text-align:center; color:#666; max-width:700px; margin:auto;">
+      We provide top-quality medical services with advanced facilities and expert doctors.
+      Here are the healthcare services available at our hospital.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span><i class="ri-stethoscope-line"></i></span>
+        <h3>General Health Checkup</h3>
+        <p>Complete body examination with detailed health reports.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <span><i class="ri-microscope-line"></i></span>
+        <h3>Laboratory Tests</h3>
+        <p>Accurate pathology tests with fast and reliable results.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <span><i class="ri-tooth-line"></i></span>
+        <h3>Dentistry</h3>
+        <p>Professional dental cleaning, filling, and cosmetic treatments.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <span><i class="ri-heart-pulse-line"></i></span>
+        <h3>Cardiology</h3>
+        <p>Heart checkups, ECG, Echo, and specialist cardiology care.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <span><i class="ri-brain-line"></i></span>
+        <h3>Neurology</h3>
+        <p>Brain, nerve system evaluation and advanced treatments.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <span><i class="ri-hospital-line"></i></span>
+        <h3>Emergency Care</h3>
+        <p>24×7 emergency support with ambulance and ICU services.</p>
+        <a href="#">Learn More →</a>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
